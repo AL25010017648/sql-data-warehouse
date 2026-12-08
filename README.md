@@ -1,2 +1,2 @@
 # sql-data-warehouse
-This is a project about creating an sql data warehouse using the medallion framework 
+Building a modern data warehouse with SQL Server, including ETL processes, data modelling and analytics with a medallion framework.
