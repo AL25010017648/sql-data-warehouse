@@ -1,0 +1,21 @@
+/*
+Bulk Loading Data into tables from file path.
+truncate to ensure each time you run the script data is loaded from scratch without creating duplicates
+Insert data FROM a specified file path
+Indicate the first row where data begins excluding the headers
+indicate what type of a delimiter( separator) is used
+
+*/
+
+TRUNCATE TABLE bronze.crm_cust_info
+
+BULK INSERT bronze.crm_cust_info
+FROM 'C:\Users...\datasets\source_crm\cust_info.csv'
+WITH (
+	FIRSTROW = 2,
+	FIELDTERMINATOR = ',',
+	TABLOCK
+);
+
+SELECT count(*)
+FROM bronze.crm_cust_info
