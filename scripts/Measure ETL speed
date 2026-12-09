@@ -1,10 +1,23 @@
+CREATE OR ALTER PROCEDURE bronze.load_bronze AS 
+BEGIN TRY
+	DECLARE @start_time DATETIME, @end_time
+	PRINT '----------------------------------------------------------------------------';
+	PRINT 'Loading Bronze Layer';
+	PRINT '----------------------------------------------------------------------------';
+
+
+	PRINT '----------------------------------------------------------------------------';
+	PRINT 'Loading CRM Tables';
+	PRINT '----------------------------------------------------------------------------';
+
+
 SET @start_time = GETDATE();
 PRINT '>> Truncating table: bronze.crm_cust_info';
 	TRUNCATE TABLE bronze.crm_cust_info;
 	
 PRINT '>> Inserting Data Into: bronze.crm_cust_info';
 	BULK INSERT bronze.crm_cust_info
-	FROM 'C:\Users\\sql-ultimate-course-main\datasets\source_crm\cust_info.csv'
+	FROM 'C:\Users\Aubreyl\OneDrive - South African Reserve Bank\Documents\SQL\Data Warehouse Project\sql-ultimate-course-main\datasets\source_crm\cust_info.csv'
 	WITH (
 		FIRSTROW = 2,
 		FIELDTERMINATOR = ',',
